@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem 13 - Image Gallery</title>
+</head>
+<body>
+  <h2>Image Gallery</h2>
+
+  <form id="uploadForm">
+    <label for="titleInput">Image Title:</label>
+    <input type="text" id="titleInput">
+
+    <label for="imageInput">Choose Image:</label>
+    <input type="file" id="imageInput" accept="image/*" multiple>
+
+    <button type="submit">Upload</button>
+  </form>
+
+  <h3>Gallery</h3>
+  <div id="gallery"></div>
+
+  <script>
+    const uploadForm = document.getElementById('uploadForm');
+    const titleInput = document.getElementById('titleInput');
+    const imageInput = document.getElementById('imageInput');
+    const gallery = document.getElementById('gallery');
+
+    uploadForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const title = titleInput.value;
+
+      for (const file of imageInput.files) {
+        const item = document.createElement('div');
+        const itemTitle = document.createElement('p');
+        itemTitle.textContent = title;
+
+        const imageUrl = URL.createObjectURL(file);
+        const itemImage = document.createElement('img');
+        itemImage.src = imageUrl;
+        itemImage.alt = 'Uploaded image';
+        itemImage.width = 120;
+
+        item.appendChild(itemTitle);
+        item.appendChild(itemImage);
+        gallery.appendChild(item);
+      }
+
+      titleInput.value = '';
+      imageInput.value = '';
+    });
+  </script>
+</body>
+</html>

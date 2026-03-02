@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Graduate Admission Form</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        form {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="admission_store.php" method="post">
+        <h1>Graduate Admission Form</h1>
+
+        <label>Application ID:</label>
+        <input type="text" name="applicationId" required>
+
+        <label>Full Name:</label>
+        <input type="text" name="fullName" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Phone:</label>
+        <input type="tel" name="phone" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="">--Select--</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Bachelor Degree:</label>
+        <input type="text" name="degree" required>
+
+        <label>University:</label>
+        <input type="text" name="university" required>
+
+        <label>CGPA:</label>
+        <input type="number" name="cgpa" step="0.01" min="0" max="4" required>
+
+        <label>Passing Year:</label>
+        <input type="number" name="passingYear" min="2000" max="2100" required>
+
+        <label>Desired Program:</label>
+        <input type="text" name="desiredProgram" required>
+
+        <label>Statement of Purpose:</label>
+        <textarea name="sop" rows="4"></textarea>
+
+        <input type="submit" value="Submit Application">
+    </form>
+
+</body>
+</html>

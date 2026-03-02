@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile Form</title>
+
+    <script>
+        function validateForm() {
+
+            let name = document.forms["studentForm"]["name"].value.trim();
+            let studentId = document.forms["studentForm"]["studentId"].value.trim();
+            let age = document.forms["studentForm"]["age"].value.trim();
+            let gender = document.querySelector('input[name="gender"]:checked');
+            let course = document.forms["studentForm"]["course"].value.trim();
+            let year = document.forms["studentForm"]["year"].value;
+            let email = document.forms["studentForm"]["email"].value.trim();
+            let contact = document.forms["studentForm"]["contact"].value.trim();
+
+            let namePattern = /^[A-Za-z ]+$/;
+            if (!namePattern.test(name)) {
+                alert("Full Name must contain only letters and spaces.");
+                return false;
+            }
+
+            if (studentId.length < 4) {
+                alert("Student ID must be at least 4 characters long.");
+                return false;
+            }
+
+            if (age < 16 || age > 60) {
+                alert("Age must be between 16 and 60.");
+                return false;
+            }
+
+            if (!gender) {
+                alert("Please select your gender.");
+                return false;
+            }
+
+            if (year === "") {
+                alert("Please select your year level.");
+                return false;
+            }
+
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email.");
+                return false;
+            }
+
+            let contactPattern = /^[0-9]{11}$/;
+            if (!contactPattern.test(contact)) {
+                alert("Contact number must be 11 digits.");
+                return false;
+            }
+           
+
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Student Profile Form</h2>
+
+    <form name="studentForm" action="store_student.php" method="POST" onsubmit="return validateForm()">
+
+        Full Name:<br>
+        <input type="text" name="name"><br><br>
+
+        Student ID:<br>
+        <input type="text" name="studentId"><br><br>
+
+        Age:<br>
+        <input type="number" name="age"><br><br>
+
+        Gender:<br>
+        <input type="radio" name="gender" value="male"> Male
+        <input type="radio" name="gender" value="female"> Female
+        <br><br>
+
+        Course:<br>
+        <input type="text" name="course"><br><br>
+
+        Year Level:<br>
+        <select name="year">
+            <option value="">Select</option>
+            <option value="1st">1st Year</option>
+            <option value="2nd">2nd Year</option>
+            <option value="3rd">3rd Year</option>
+            <option value="4th">4th Year</option>
+        </select>
+        <br><br>
+
+        Email:<br>
+        <input type="email" name="email"><br><br>
+
+        Contact Number:<br>
+        <input type="tel" name="contact"><br><br>
+
+        <input type="submit" value="Submit">
+
+    </form>
+
+</body>
+</html>

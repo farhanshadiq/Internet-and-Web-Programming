@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Profile Form</title>
+
+    <script>
+        function validateForm() {
+
+            let name = document.forms["employeeForm"]["name"].value.trim();
+            let employeeId = document.forms["employeeForm"]["employeeId"].value.trim();
+            let email = document.forms["employeeForm"]["email"].value.trim();
+            let phone = document.forms["employeeForm"]["phone"].value.trim();
+            let department = document.forms["employeeForm"]["department"].value;
+            let position = document.forms["employeeForm"]["position"].value.trim();
+            let salary = document.forms["employeeForm"]["salary"].value.trim();
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            // Validate Name (only letters and spaces)
+            let namePattern = /^[A-Za-z ]+$/;
+            if (!namePattern.test(name)) {
+                alert("Full Name must contain only letters and spaces.");
+                return false;
+            }
+
+            // Validate Employee ID (alphanumeric, at least 4 characters)
+            if (employeeId.length < 4) {
+                alert("Employee ID must be at least 4 characters long.");
+                return false;
+            }
+
+            // Validate Email
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email.");
+                return false;
+            }
+
+            // Validate Phone (11 digits)
+            let phonePattern = /^[0-9]{11}$/;
+            if (!phonePattern.test(phone)) {
+                alert("Phone number must be 11 digits.");
+                return false;
+            }
+
+            // Validate Department
+            if (department === "") {
+                alert("Please select a department.");
+                return false;
+            }
+
+            // Validate Position
+            if (position.trim() === "") {
+                alert("Position is required.");
+                return false;
+            }
+
+            // Validate Salary (positive number)
+            if (salary === "" || isNaN(salary) || parseFloat(salary) <= 0) {
+                alert("Salary must be a positive number.");
+                return false;
+            }
+
+            // Validate Gender
+            if (!gender) {
+                alert("Please select your gender.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Employee Profile Form</h2>
+
+    <form name="employeeForm" action="employee_store.php" method="POST" onsubmit="return validateForm()">
+
+        Full Name:<br>
+        <input type="text" name="name"><br><br>
+
+        Employee ID:<br>
+        <input type="text" name="employeeId"><br><br>
+
+        Email:<br>
+        <input type="email" name="email"><br><br>
+
+        Phone Number:<br>
+        <input type="tel" name="phone"><br><br>
+
+        Department:<br>
+        <select name="department">
+            <option value="">Select Department</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+            <option value="Operations">Operations</option>
+        </select>
+        <br><br>
+
+        Position:<br>
+        <input type="text" name="position"><br><br>
+
+        Salary:<br>
+        <input type="number" name="salary" step="0.01"><br><br>
+
+        Gender:<br>
+        <input type="radio" name="gender" value="male"> Male
+        <input type="radio" name="gender" value="female"> Female
+        <br><br>
+
+        <input type="submit" value="Submit">
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Profile Form</title>
+    <style>
+        body {
+           
+            
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        form {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        
+
+    </style>
+</head>
+<body>
+
+    <form action="product.php" method="post">
+        <h1>Product Profile Form</h1>
+
+        <label >Product Name:</label>
+        <input type="text"  name="productName" required>
+
+        <label >Product ID:</label>
+        <input type="text"  name="productId" required>
+
+        <label >Category:</label>
+        <input type="text"  name="category" required>
+
+        <label >Price :</label>
+        <input type="number"  name="price" step="0.01" required>
+
+        <label >Quantity:</label>
+        <input type="number"  name="stock" required>
+
+        <label >Brand:</label>
+        <input type="text"  name="brand">
+
+        <label >Date:</label>
+        <input type="date"  name="releaseDate">
+
+        <label >Description:</label>
+        <textarea  name="description" rows="3"></textarea>
+
+        <input type="submit" value="Submit Product">
+    </form>
+
+</body>
+</html>
